@@ -30,7 +30,7 @@
   "repository": "Codecademy/gamut.git",
   "scripts": {
     "build": "nx build @codecademy/gamut-tests",
-    "verify": "tsc --noEmit"
+    "verify": "yarn run -T tsc --noEmit"
   },
   "types": "./dist/index.d.ts"
 }

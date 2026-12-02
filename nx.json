@@ -37,6 +37,7 @@
       "inputs": ["production", "^production", "babelConfig", "ci"]
     },
     "verify": {
+      "dependsOn": ["^build"],
       "cache": true
     },
     "@nx/jest:jest": {

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/push.yml, .github/workflows/test.yml).
+# Review the steps before merging.
+triggers:
+  pull-requests:
+    event: PR
+    branches: ['main']
+  pushes:
+    event: PUSH
+    branches: ['main']
+
+workflows:
+  main:
+    runs-on: linux-large-js
+    # Tasks run on this one machine, which fits most workspaces.
+    # For a large workspace, uncomment workers to add 3 more machines like this one.
+    # They start with every run: large runs can finish sooner, and runs usually use more credits.
+    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
+    # workers: 3
+    # Not carried over from GitHub Actions: actions (codecov/codecov-action).
+    env:
+      NODE_OPTIONS: '--max_old_space_size=8196'
+      NX_CLOUD: 'false'
+    steps:
+      # From .github/workflows/push.yml (job format)
+      - name: 'Run format:verify'
+        script: |
+          yarn run format:verify
+      # From .github/workflows/push.yml (job lint)
+      - name: 'Run build, verify'
+        script: |
+          yarn nx run-many -t build verify
+      # From .github/workflows/test.yml (job storybook-test)
+      - name: 'Run storybook-test for styleguide'
+        script: |
+          yarn nx run-many -t storybook-test -p styleguide
+      # From .github/workflows/test.yml (job test)
+      - name: 'Run affected test'
+        script: |
+          yarn nx affected -t test

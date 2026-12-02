@@ -32,6 +32,7 @@ workflows:
       # From .github/workflows/test.yml (job storybook-test)
       - name: 'Run storybook-test for styleguide'
         script: |
+          yarn playwright install chromium --with-deps
           yarn nx run-many -t storybook-test -p styleguide
       # From .github/workflows/test.yml (job test)
       - name: 'Run affected test'

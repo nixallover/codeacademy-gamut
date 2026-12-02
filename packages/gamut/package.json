@@ -67,7 +67,7 @@
     "build:watch": "yarn build && onchange ./src -- yarn build",
     "compile": "babel ./src --out-dir ./dist --extensions \".ts,.tsx\"",
     "test:bin": "node --test bin/__tests__/design.test.mjs",
-    "verify": "tsc --noEmit && tsc --project tsconfig.bin.json"
+    "verify": "yarn run -T tsc --noEmit && yarn run -T tsc --project tsconfig.bin.json"
   },
   "sideEffects": [
     "**/*.css",

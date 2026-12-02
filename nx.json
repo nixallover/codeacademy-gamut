@@ -37,6 +37,7 @@
       "inputs": ["production", "^production", "babelConfig", "ci"]
     },
     "verify": {
+      "dependsOn": ["^build"],
       "cache": true
     },
     "@nx/jest:jest": {
@@ -88,5 +89,7 @@
       "commitMessage": "chore(release): publish",
       "tag": true
     }
-  }
+  },
+  "nxCloudId": "6b108d0dfb8f7b5271414bb1",
+  "nxCloudUrl": "https://staging.nx.app"
 }
